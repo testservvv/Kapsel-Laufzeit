@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niere und Interferenzrohr</title>
+<meta name="claude:search" content="Interaktive Lernseite zu zwei Richtmikrofon-Bauformen. Eine Nierenkapsel im Querschnitt zeigt, wie das Laufzeitglied hinter der Membran Schall von hinten verzögert, bis er sich auslöscht; ein Interferenzrohr-Mikrofon (Richtrohr, Shotgun) zeigt Teilwellen aus seitlichen Schlitzen, die zeitversetzt an der Kapsel ankommen. Mit Zeitdiagramm, Zeigerdiagramm, Polardiagrammen und Frequenzgang; Winkel, Frequenz und Rohrlänge sind einstellbar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap hd">
+    <h1>Richtwirkung aus Laufzeiten</h1>
+    <nav class="toc" aria-label="Kapitel">
+      <a class="chip" href="#niere">Nierenkapsel</a>
+      <a class="chip" href="#rohr">Interferenzrohr</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ======================= Kapitel 1: Nierenkapsel ======================= -->
+  <section id="niere" class="band chapter">
+    <div class="wrap">
+      <h2 class="sec">Nierenkapsel mit Laufzeitglied</h2>
+      <p class="lede">Schall von hinten braucht innen durch das Laufzeitglied genau so lange wie außen um die Kapsel herum. Er drückt vorn und hinten gleichzeitig, die Membran bleibt in Ruhe.</p>
+
+      <div class="lab" id="nLab">
+        <div>
+          <div class="stage" id="nStage"><canvas id="nScene" role="img" aria-label="Animierter Querschnitt einer Nierenkapsel mit Schallwelle, Membran, Laufzeitglied, Rückraum und rückwärtiger Öffnung"></canvas></div>
+          <p class="cap" id="nCap"></p>
+        </div>
+        <div>
+          <div class="ctl">
+            <div class="row" id="nAngChips">
+              <button class="chip" data-a="0" aria-pressed="false">0° vorn</button>
+              <button class="chip" data-a="90" aria-pressed="false">90° seitlich</button>
+              <button class="chip" data-a="180" aria-pressed="true">180° hinten</button>
+            </div>
+            <div class="rng"><label for="nAng">Einfall θ</label><input type="range" id="nAng" min="0" max="180" step="1" value="180"><output id="nAngOut" for="nAng">180°</output></div>
+            <div class="row">
+              <button class="chip" id="nPulse" aria-pressed="true">Impuls</button>
+              <button class="chip" id="nSine" aria-pressed="false">Dauerton</button>
+              <span class="sp"></span>
+              <button class="chip ico" id="nPlay" aria-label="Pause"></button>
+              <button class="chip" id="nSlow" aria-pressed="false">Zeitlupe</button>
+            </div>
+          </div>
+
+          <h3 class="h3s">Vorn und hinten im Zeitvergleich</h3>
+          <div class="leg">
+            <span><i class="sw" style="background:var(--ink)"></i>vorn</span>
+            <span><i class="sw" style="background:repeating-linear-gradient(90deg,var(--vio) 0 5px,transparent 5px 9px)"></i>an der Öffnung</span>
+            <span><i class="sw" style="background:var(--vio);height:4px"></i>hinten, nach dem Laufzeitglied</span>
+            <span><i class="sw" style="background:color-mix(in srgb,var(--amb) 45%,transparent);height:10px;border-top:2px solid var(--amb)"></i>Δp = vorn − hinten</span>
+          </div>
+          <div class="scope"><canvas id="nScope" role="img" aria-label="Zeitdiagramm: Druck an Membranvorderseite, Öffnung und Membranrückseite sowie Druckdifferenz"></canvas></div>
+          <p class="hint">Ins Diagramm tippen oder seitlich ziehen, um die Zeit von Hand zu steuern.</p>
+          <table class="bal"><tbody>
+            <tr><td>Außen: d/c · cos θ</td><td id="nVA"></td></tr>
+            <tr><td>Innen: Laufzeitglied τ<sub>i</sub></td><td id="nVI"></td></tr>
+            <tr class="sum"><td>Versatz Δt = außen + innen</td><td id="nVD"></td></tr>
+            <tr class="res"><td>Membranantrieb, tieffrequent</td><td><span id="nVM"></span></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <h3 class="blocks-title">Wie aus zwei Laufzeiten die Niere wird</h3>
+      <div class="cards">
+        <article class="card wide">
+          <h4>Außen hängt der Umweg vom Winkel ab</h4>
+          <div class="vis"><svg id="nGeo" class="dg" viewBox="0 0 300 170" role="img" aria-label="Wegunterschied zwischen Membran und Öffnung für den gewählten Winkel"></svg></div>
+          <div class="txt">
+            <p>Membran und rückwärtige Öffnung liegen akustisch um d auseinander. Eine ebene Welle aus Richtung θ erreicht beide mit dem Wegunterschied d · cos θ, also dem Zeitversatz d/c · cos θ. Von vorn ist die Öffnung später dran, von hinten früher, von der Seite gleichzeitig.</p>
+            <p class="note" id="nGeoTxt"></p>
+            <p class="note">Beispiel: d = 1 cm ergibt d/c ≈ 29 µs.</p>
+          </div>
+        </article>
+        <article class="card wide">
+          <h4>Innen hält das Laufzeitglied den Druck zurück</h4>
+          <div class="vis">
+            <svg class="dg" viewBox="0 0 300 152" role="img" aria-label="Ersatzschaltbild des Laufzeitglieds: Widerstand R und Luftvolumen C bilden einen Tiefpass">
+              <circle cx="22" cy="50" r="5" class="w" style="fill:var(--bg)"/>
+              <path d="M27 50H80M140 50H273" class="w"/>
+              <rect x="80" y="38" width="60" height="24" rx="2" class="w felt"/>
+              <circle cx="200" cy="50" r="3.5" style="fill:var(--ink)"/>
+              <path d="M200 50V80M182 80H218M182 90H218M200 90V114M186 114H214M191 120H209M196 126H204" class="w"/>
+              <circle cx="278" cy="50" r="5" class="w" style="fill:var(--bg)"/>
+              <text x="8" y="30">Öffnung</text>
+              <text x="110" y="28" text-anchor="middle">R</text>
+              <text x="292" y="30" text-anchor="end">Membranrückseite</text>
+              <text x="110" y="82" text-anchor="middle">Filz, Gewebe</text>
+              <text x="226" y="90">C</text>
+              <text x="296" y="110" text-anchor="end">Luftvolumen</text>
+              <text x="292" y="146" text-anchor="end" style="font-weight:800">τ<tspan dy="4" style="font-size:11px">i</tspan><tspan dy="-4"> ≈ R · C</tspan></text>
+            </svg>
+          </div>
+          <div class="txt">
+            <p>Hinter der Membran sitzen ein akustischer Reibungswiderstand R (Filz, Gewebe oder fein gebohrte Gegenelektrode) und ein Luftvolumen C. Zusammen bilden sie einen Tiefpass, der bei tiefen Frequenzen wie eine reine Verzögerung um τ<sub>i</sub> ≈ R · C wirkt.</p>
+            <p>Für die Niere ist τ<sub>i</sub> genau so groß wie der volle Umweg außen: τ<sub>i</sub> = d/c. In der Animation wandert der Druck deshalb langsam durch das schraffierte Laufzeitglied.</p>
+          </div>
+        </article>
+        <article class="card wide">
+          <h4>Die Summe bestimmt die Richtcharakteristik</h4>
+          <div class="vis">
+            <svg id="nPol" class="dg" viewBox="0 0 240 244" style="max-width:250px" role="img" aria-label="Polardiagramm der Richtcharakteristik mit dem gewählten Winkel"></svg>
+            <p class="note" id="nPolTxt"></p>
+          </div>
+          <div class="txt">
+            <p>Die Membran sieht den Versatz Δt = d/c · cos θ + τ<sub>i</sub>. Bei tiefen Frequenzen ist ihre Antriebskraft proportional zu Δt. Mit τ<sub>i</sub> = d/c ergibt das ½ (1 + cos θ): die Niere, bei 90° halb so empfindlich (−6 dB), bei 180° null.</p>
+            <p>Ein kürzeres Laufzeitglied schiebt die Nullstelle nach vorn, hinten entsteht eine gegenphasige Keule:</p>
+            <div class="chips" id="nPats"></div>
+            <p class="note">Nullstelle bei <b id="nNull">180°</b> <button class="chip" id="nToNull" style="margin-left:6px">Zeigen</button></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Kapitel 2: Interferenzrohr ======================= -->
+  <section id="rohr" class="band chapter sep">
+    <div class="wrap">
+      <h2 class="sec">Interferenzrohr-Mikrofon</h2>
+      <p class="lede">Vor der Kapsel sitzt ein Rohr mit seitlichen Schlitzen. Schall von vorn läuft außen und innen gleich schnell, alle Teilwellen erreichen die Kapsel zur selben Zeit. Von der Seite kommen sie zeitversetzt an und löschen sich teilweise aus.</p>
+
+      <div class="lab" id="rLab">
+        <div>
+          <div class="stage tall" id="rStage"><canvas id="rScene" role="img" aria-label="Animierter Längsschnitt eines Interferenzrohr-Mikrofons mit Schallwelle, Rohr mit Schlitzen, Teilwellen im Rohr und Kapsel"></canvas></div>
+          <p class="cap" id="rCap"></p>
+          <p class="hint">Unten rechts das Signal an der Kapsel, gestrichelt der Pegel bei Schall von vorn.</p>
+        </div>
+        <div>
+          <div class="ctl">
+            <div class="row" id="rAngChips">
+              <button class="chip" data-a="0" aria-pressed="false">0° vorn</button>
+              <button class="chip" data-a="30" aria-pressed="false">30°</button>
+              <button class="chip" data-a="90" aria-pressed="true">90° seitlich</button>
+              <button class="chip" data-a="180" aria-pressed="false">180°</button>
+            </div>
+            <div class="rng"><label for="rAng">Einfall θ</label><input type="range" id="rAng" min="0" max="180" step="1" value="90"><output id="rAngOut" for="rAng">90°</output></div>
+            <div class="rng"><label for="rFreq">Frequenz</label><input type="range" id="rFreq" min="0" max="1000" step="1" value="684"><output id="rFreqOut" for="rFreq">2,0 kHz</output></div>
+            <div class="rng"><label for="rLen">Rohrlänge</label><input type="range" id="rLen" min="10" max="40" step="1" value="25"><output id="rLenOut" for="rLen">25 cm</output></div>
+            <div class="row">
+              <button class="chip" id="rPulse" aria-pressed="false">Impuls</button>
+              <button class="chip" id="rSine" aria-pressed="true">Dauerton</button>
+              <span class="sp"></span>
+              <button class="chip ico" id="rPlay" aria-label="Pause"></button>
+              <button class="chip" id="rSlow" aria-pressed="false">Zeitlupe</button>
+            </div>
+          </div>
+
+          <div class="figs">
+            <figure class="fg">
+              <h3>Zeigerdiagramm der 24 Teilwellen</h3>
+              <svg id="rPhasor" class="dyn" style="height:250px" role="img" aria-label="Zeigerdiagramm: Teilwellen als Pfeile, aneinandergereiht, mit ihrer Summe"></svg>
+              <figcaption id="rPhasorTxt"></figcaption>
+            </figure>
+            <figure class="fg">
+              <h3>Richtcharakteristik in dB</h3>
+              <svg id="rPolar" class="dyn" style="height:260px" role="img" aria-label="Polardiagramm des Rohrs in dB, gestrichelt die Kapsel allein"></svg>
+              <figcaption id="rPolarTxt"></figcaption>
+            </figure>
+          </div>
+          <figure class="fg">
+            <h3 id="rFreqTitle">Dämpfung durch das Rohr bei θ = 90°</h3>
+            <svg id="rFreqChart" class="dyn fr" style="height:210px" role="img" aria-label="Dämpfung des Rohrs über der Frequenz für den gewählten Winkel"></svg>
+            <figcaption>Ins Diagramm tippen oder ziehen, um die Frequenz zu wählen. Gestrichelt: die Grenze c/2L und die Kapsel allein.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <h3 class="blocks-title">So arbeitet das Rohr</h3>
+      <div class="cards">
+        <article class="card">
+          <h4>Von vorn: alles im Gleichschritt</h4>
+          <div class="txt">
+            <p>Schall aus 0° läuft außen am Rohr entlang und innen durch das Rohr gleich schnell. Jede Teilwelle, die durch einen Schlitz eintritt, kommt deshalb zur selben Zeit an der Kapsel an wie der Schall durch die vordere Öffnung.</p>
+            <p>Im Zeigerdiagramm zeigen dann alle Pfeile in dieselbe Richtung, ihre Summe ist maximal.</p>
+          </div>
+        </article>
+        <article class="card">
+          <h4>Von der Seite: die Ankunftszeiten spreizen sich</h4>
+          <div class="txt">
+            <p>Eine Teilwelle, die im Abstand x vor der Kapsel eintritt, ist außen um x/c · cos θ früher dran und braucht innen x/c bis zur Kapsel. Sie kommt also um <span class="eq">t(x) = x/c · (1 − cos θ)</span> verzögert an, über das ganze Rohr bis zu L/c · (1 − cos θ).</p>
+            <p>Dauert diese Spreizung eine Periode oder länger, verteilen sich die Zeiger rundherum und heben sich weitgehend auf. Für viele dicht liegende Schlitze gilt <span class="eq">R = |sin X / X|</span> mit <span class="eq">X = π · L/λ · (1 − cos θ)</span>.</p>
+          </div>
+        </article>
+        <article class="card">
+          <h4>Grenzen: Rohrlänge, Frequenz und Kapsel</h4>
+          <div class="txt">
+            <p>Unterhalb von etwa c/(2L) reicht die Spreizung selbst bei Schall von hinten nicht für eine Auslöschung. Bei 25 cm Rohr liegt diese Grenze bei rund 690 Hz; um bis 100 Hz zu wirken, bräuchte man rund 1,7 m.</p>
+            <p>Darunter bestimmt die Kapsel die Richtwirkung, meist eine Super- oder Hyperniere. Daher stehen in Datenblättern Angaben wie „Superniere/Keule“. Oberhalb wird die Keule mit steigender Frequenz schmaler, dazu kommen Nebenkeulen und ein verfärbter Klang von der Seite.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="band foot">
+  <div class="wrap note">
+    <p><b>Vereinfacht.</b> Nierenkapsel: ebene Welle ohne Beugung am Kapselkörper, d steht für den akustisch wirksamen Abstand zwischen Membran und Öffnung. Das Laufzeitglied ist als ideale Verzögerung gerechnet; real ist es ein RC-Netzwerk, das nur bei Wellenlängen groß gegen d wie eine reine Laufzeit wirkt. Die Druckdifferenz wächst mit der Frequenz, das gleicht die Abstimmung der Membran aus.</p>
+    <p>Interferenzrohr: 24 gleich starke Einlässe, deren Teilwellen ohne Verluste und Reflexionen zur Kapsel laufen, c = 343 m/s. Reale Rohre bedämpfen die Schlitze unterschiedlich stark, sodass die wirksame Rohrlänge mit steigender Frequenz abnimmt; das glättet die Nebenkeulen und hält die Keule bei hohen Frequenzen breiter.</p>
+    <p>Quellen zu Aufbau und Kapseltyp von Richtrohren: <a href="https://www.shure.com/de-CH/insights/das-passende-richtrohrmikrofon-finden">Shure, Das passende Richtrohrmikrofon finden</a> · <a href="https://www.soundonsound.com/sound-advice/q-how-do-shotgun-mics-work">Sound On Sound, How do shotgun mics work?</a></p>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/niere.js"></script>
+<script src="js/rohr.js"></script>
+</body>
+</html>
